@@ -1,0 +1,175 @@
+/* 1. إعدادات الخطوط والألوان العامة */
+:root {
+    --gold: #d4af37;
+    /* ذهبي كلاسيكي للعناوين */
+    --bright-gold: #ffd700;
+    /* ذهبي فاقع للاتصال */
+    --dark-bg: #0c0c0c;
+    /* خلفية سوداء فخمة */
+    --text-gray: #bbbbbb;
+    /* رمادي للنصوص الفرعية */
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* توسيط المحتوى أفقياً */
+    text-align: center;
+    /* توسيط النصوص */
+    direction: ltr;
+    /* للدنماركية */
+}
+
+/* 2. الهيدر (رأس الصفحة) */
+.main-header {
+    width: 100%;
+    padding: 60px 30px;
+    background: linear-gradient(to bottom, #fa1128, var(--dark-bg));
+    border-bottom: 8px solid var(--gold);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* توسيط كل شيء داخل الهيدر */
+}
+
+.main-header h1 {
+    color: var(--gold);
+    font-size: 5.5rem;
+    margin: 0;
+    font-weight: 800;
+}
+
+.address {
+    margin: 15px 0;
+    font-size: 1.1rem;
+    color: var(--text-gray);
+}
+
+/* 3. زر الاتصال الضخم (تعديل اللون والحجم والتوسيط) */
+.call-now-btn {
+    display: inline-block !important;
+    background-color: var(--bright-gold) !important;
+    color: #000 !important;
+    padding: 20px 45px !important;
+    font-size: 2.2rem !important;
+    /* خط ضخم وواضح */
+    font-weight: 900 !important;
+    text-decoration: none !important;
+    border-radius: 60px !important;
+    margin-top: 25px !important;
+    box-shadow: 0 10px 30px rgba(191, 159, 80, 0.3) !important;
+    animation: pulse 2s infinite !important;
+    transition: 0.3s ease;
+}
+
+/* 4. شبكة الفيديوهات (Grid) */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* 3 أعمدة في الحاسوب */
+    gap: 30px;
+    padding: 50px 20px;
+    max-width: 1200px;
+    width: 100%;
+    justify-items: center;
+    /* توسيط الكروت داخل الشبكة */
+}
+
+/* 5. كارت المنيو */
+.menu-card {
+    background: #1a1a1a;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #333;
+    width: 100%;
+    max-width: 350px;
+    /* لضمان عدم كبر الكارت بشكل مفرط */
+    transition: transform 0.3s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+}
+
+.video-box {
+    width: 100%;
+    aspect-ratio: 9 / 15;
+    /* مقاس جوال موحد */
+    background: #000;
+}
+
+video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.menu-info h3 {
+    color: var(--gold);
+    padding: 20px;
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+/* 6. الفوتر */
+.main-footer {
+    width: 100%;
+    padding: 60px 20px;
+    background: #080808;
+    border-top: 1px solid #222;
+}
+
+.footer-number {
+    color: var(--bright-gold) !important;
+    font-size: 3rem !important;
+    /* الرقم السفلي ضخم جداً */
+    font-weight: 900 !important;
+    text-decoration: none !important;
+    margin: 20px 0;
+    display: block;
+}
+
+/* 7. تأثير النبض والحركة */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 8. تنسيقات الموبايل (التوسيط الكامل) */
+@media (max-width: 900px) {
+    .menu-grid {
+        grid-template-columns: 1fr;
+        /* عمود واحد للموبايل */
+        gap: 40px;
+    }
+
+    .main-header h1 {
+        font-size: 8.8rem;
+    }
+
+    .call-now-btn {
+        font-size: 9.6rem !important;
+        padding: 15px 30px !important;
+        width: 80% !important;
+    }
+
+    .footer-number {
+        font-size: 2.2rem !important;
+    }
+}
